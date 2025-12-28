@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026 – Irshad Saheb</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: radial-gradient(circle at top, #0b0b2e, #000);
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* FESTIVE BULBS */
+.bulbs {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 2;
+}
+.bulb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    animation: blink 1.5s infinite alternate, glow 3s infinite alternate;
+}
+.bulb:nth-child(1){background:red}
+.bulb:nth-child(2){background:yellow}
+.bulb:nth-child(3){background:cyan}
+.bulb:nth-child(4){background:lime}
+.bulb:nth-child(5){background:orange}
+
+@keyframes blink {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+@keyframes glow {
+    from { box-shadow: 0 0 5px currentColor; }
+    to { box-shadow: 0 0 20px currentColor; }
+}
+
+/* CENTER */
+.container {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 5;
+}
+
+.card {
+    background: rgba(0,0,0,0.55);
+    padding: 50px 60px;
+    border-radius: 24px;
+    box-shadow: 0 0 40px gold;
+    max-width: 720px;
+}
+
+/* STORY TEXT */
+.story {
+    font-size: 1.4rem;
+    line-height: 1.8;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 1.2s ease;
+}
+.story.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RAINBOW TITLE */
+.title {
+    margin-top: 30px;
+    font-size: 3rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: rainbow 6s linear infinite;
+    opacity: 0;
+    transition: opacity 1s;
+}
+@keyframes rainbow {
+    to { background-position: 200%; }
+}
+
+/* HERO NAME */
+.name {
+    margin-top: 20px;
+    font-size: 2.2rem;
+    color: gold;
+    letter-spacing: 4px;
+    text-shadow: 0 0 30px gold;
+}
+
+/* URDU LINE */
+.urdu {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    color: #ffd966;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+/* FLASH */
+.flash {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,215,0,0.8), transparent 60%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* FIREWORKS */
+canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BULBS -->
+<div class="bulbs">
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  <div class="bulb"></div><div class="bulb"></div>
+</div>
+
+<div class="flash" id="flash"></div>
+
+<div class="container">
+  <div class="card">
+
+    <div class="story" id="line1">Every journey needs direction.</div>
+    <div class="story" id="line2">Every year teaches us something new.</div>
+    <div class="story" id="line3">
+        <p>
+            As we step into a brand new year, I extend my heartfelt respect and
+            gratitude for your guidance and inspiration. May this year bring
+            you success, good health, and continued excellence.
+        </p>
+      Thank you for being the guidance behind many paths,
+      and for inspiring confidence through experience and integrity.
+    </div>
+
+    <div class="title" id="title">Happy New Year 2026</div>
+
+    <div class="name" id="heroName"></div>
+
+    <div class="urdu" id="urdu">
+      آپ کی رہنمائی اور صبر کا شکریہ…<br>
+      واقعی، ہر سال ہمیں اس کی اہمیت کا احساس دلاتا ہے۔
+    </div>
+
+      
+      
+    
+
+
+  </div>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<!-- MUSIC -->
+<audio id="music" loop muted autoplay>
+  <source src="https://cdn.pixabay.com/audio/2023/03/30/audio_52a1a2c94f.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* MUSIC FADE-IN */
+const music = document.getElementById("music");
+document.addEventListener("click", () => {
+    music.muted = false;
+    music.volume = 0;
+    music.play();
+    let v = 0;
+    const fade = setInterval(() => {
+        if (v < 0.6) { v += 0.02; music.volume = v; }
+        else clearInterval(fade);
+    }, 100);
+}, { once: true });
+
+/* STORY FLOW */
+const l1 = document.getElementById("line1");
+const l2 = document.getElementById("line2");
+const l3 = document.getElementById("line3");
+const title = document.getElementById("title");
+const heroName = document.getElementById("heroName");
+const urdu = document.getElementById("urdu");
+const flash = document.getElementById("flash");
+
+setTimeout(() => l1.classList.add("show"), 800);
+setTimeout(() => l2.classList.add("show"), 2600);
+setTimeout(() => l3.classList.add("show"), 4400);
+setTimeout(() => title.style.opacity = 1, 6500);
+
+/* HERO NAME TYPING */
+const nameText = "— IRSHAD SAHEB ANNA —";
+let i = 0;
+
+setTimeout(() => {
+  function typeName() {
+    if (i < nameText.length) {
+      heroName.textContent += nameText.charAt(i++);
+      setTimeout(typeName, 120);
+    } else {
+      goldBlast();
+    }
+  }
+  typeName();
+}, 7200);
+
+/* GOLD BLAST + URDU */
+function goldBlast() {
+    flash.style.opacity = 1;
+    urdu.style.opacity = 1;
+    for (let j = 0; j < 12; j++) fireworks.push(new Firework());
+    setTimeout(() => flash.style.opacity = 0, 600);
+}
+
+/* FIREWORKS */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+class Firework {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height;
+        this.ty = Math.random() * canvas.height / 2;
+        this.c = `hsl(${Math.random()*360},100%,60%)`;
+        this.v = 5;
+        this.e = false;
+        this.p = [];
+    }
+    update() {
+        if (!this.e) {
+            this.y -= this.v;
+            if (this.y <= this.ty) this.explode();
+        } else this.p.forEach(x => x.update());
+    }
+    draw() {
+        if (!this.e) {
+            ctx.fillStyle = this.c;
+            ctx.fillRect(this.x, this.y, 3, 3);
+        } else this.p.forEach(x => x.draw());
+    }
+    explode() {
+        this.e = true;
+        for (let i = 0; i < 50; i++) this.p.push(new Particle(this.x, this.y, this.c));
+    }
+}
+
+class Particle {
+    constructor(x, y, c) {
+        this.x = x;
+        this.y = y;
+        this.c = c;
+        this.vx = (Math.random() - 0.5) * 8;
+        this.vy = (Math.random() - 0.5) * 8;
+        this.l = 100;
+    }
+    update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.l--;
+    }
+    draw() {
+        ctx.fillStyle = this.c;
+        ctx.fillRect(this.x, this.y, 2, 2);
+    }
+}
+
+let fireworks = [];
+(function animate() {
+    ctx.fillStyle = "rgba(0,0,0,0.25)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    fireworks.forEach((f, i) => {
+        f.update();
+        f.draw();
+        if (f.e && f.p.every(p => p.l <= 0)) fireworks.splice(i, 1);
+    });
+    requestAnimationFrame(animate);
+})();
+setInterval(() => {
+    for (let k = 0; k < 2; k++) {
+        fireworks.push(new Firework());
+    }
+}, 1200);
+</script>
+
+</body>
+</html>
